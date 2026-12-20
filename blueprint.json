@@ -1,0 +1,22 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "pl_PL" },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; foreach ([1, 2, 3] as $id) { if (get_post($id)) { wp_delete_post($id, true); } } $rodzic = wp_insert_post(['post_type' => 'page', 'post_title' => 'Usługi', 'post_name' => 'uslugi', 'post_status' => 'publish']); foreach (['naprawa-komputerow-i-laptopow' => 'Naprawa komputerów i laptopów', 'naprawa-drukarek' => 'Naprawa drukarek', 'naprawa-konsol' => 'Naprawa konsol'] as $slug => $tytul) { wp_insert_post(['post_type' => 'page', 'post_title' => $tytul, 'post_name' => $slug, 'post_status' => 'publish', 'post_parent' => $rodzic]); }"
+    },
+    { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Strona główna' --post_name=strona-glowna --post_status=publish" },
+    { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Aktualności' --post_name=aktualnosci --post_status=publish" },
+    { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='FAQ' --post_name=faq --post_status=publish" },
+    { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Kontakt' --post_name=kontakt --post_status=publish" },
+    { "step": "wp-cli", "command": "wp post create --post_type=page --post_title='Polityka prywatności' --post_name=polityka-prywatnosci --post_status=publish" },
+    { "step": "wp-cli", "command": "wp option update show_on_front page" },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; update_option('page_on_front', get_page_by_path('strona-glowna')->ID); update_option('page_for_posts', get_page_by_path('aktualnosci')->ID); update_option('wp_page_for_privacy_policy', get_page_by_path('polityka-prywatnosci')->ID); update_option('permalink_structure', '/%postname%/'); flush_rewrite_rules();"
+    }
+  ]
+}

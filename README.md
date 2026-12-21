@@ -95,3 +95,13 @@ Uzasadnienie wyboru:
 
 - **Narzędzie:** Asystent AI
 - **Zakres wsparcia:** pomoc w pisaniu i redagowaniu treści (wpisów, podstron, opisów), sekcji dokumentacji (README.md).
+
+## 10. Hierarchia szablonów (`wp-content/themes/mojafirma/templates/`)
+
+| Widok / typ treści | Używany szablon | Uwagi z Edytora witryny |
+| :--- | :--- | :--- |
+| Strona główna / lista wpisów | `templates/index.html` | Fallback na końcu hierarchii (brak `front-page.html` / `home.html`) |
+| Pojedynczy wpis | `templates/single.html` | Wyświetla tytuł, datę, autora, miniaturę, treść i taksonomie |
+| Strona statyczna | `templates/page.html` | Wyświetla tytuł, miniaturę i treść strony |
+| Archiwum (kategoria, tag, autor, data) | `templates/archive.html` | Nagłówek archiwum, opis oraz pętla zapytań (`inherit: true`) |
+| Nieistniejący adres (404) | `templates/404.html` | Komunikat o błędzie 404 oraz blok wyszukiwarki |

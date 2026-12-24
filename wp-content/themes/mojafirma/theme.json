@@ -1,39 +1,122 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/theme.json",
-  "version": 3,
-  "settings": {
-    "color": {
-      "palette": [
-        { "slug": "base", "color": "#FFFFFF", "name": "Tło" },
-        { "slug": "contrast", "color": "#111111", "name": "Tekst" },
-        { "slug": "primary", "color": "#0B5D7A", "name": "Kolor marki" },
-        { "slug": "accent", "color": "#EAF3F6", "name": "Akcent" }
-      ]
-    },
-    "typography": {
-      "fontSizes": [
-        { "slug": "small", "size": "0.875rem", "name": "Mały" },
-        { "slug": "medium", "size": "18px", "name": "Średni" },
-        { "slug": "large", "size": "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)", "name": "Duży" },
-        { "slug": "x-large", "size": "clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)", "name": "Sekcyjny" },
-        { "slug": "xx-large", "size": "clamp(2rem, 1.5rem + 2.5vw, 3.25rem)", "name": "Tytuł" }
-      ]
-    },
-    "spacing": {
-      "units": ["px", "rem", "%", "vw"]
-    }
-  },
-  "styles": {
-    "elements": {
-      "link": {
-        "color": { "text": "var(--wp--preset--color--primary)" }
-      },
-      "button": {
-        "color": {
-          "background": "var(--wp--preset--color--primary)",
-          "text": "var(--wp--preset--color--base)"
-        }
-      }
-    }
-  }
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#FFFFFF",
+					"name": "Tło",
+					"slug": "base"
+				},
+				{
+					"color": "#111111",
+					"name": "Tekst",
+					"slug": "contrast"
+				},
+				{
+					"color": "#1e790b",
+					"name": "Kolor marki",
+					"slug": "primary"
+				},
+				{
+					"color": "#ebf5ec",
+					"name": "Akcent",
+					"slug": "accent"
+				}
+			]
+		},
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vw"
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Vollkorn",
+							"fontStyle": "italic",
+							"fontWeight": "400 900",
+							"src": [
+								"file:./assets/fonts/vollkorn/vollkorn-400-900-italic.ttf"
+							]
+						},
+						{
+							"fontFamily": "Vollkorn",
+							"fontStyle": "normal",
+							"fontWeight": "400 900",
+							"src": [
+								"file:./assets/fonts/vollkorn/vollkorn-400-900-normal.ttf"
+							]
+						}
+					],
+					"fontFamily": "Vollkorn",
+					"name": "Vollkorn",
+					"slug": "vollkorn"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "\"Fira Code\"",
+							"fontStyle": "normal",
+							"fontWeight": "300 700",
+							"src": [
+								"file:./assets/fonts/fira-code/fira-code-300-700-normal.ttf"
+							]
+						}
+					],
+					"fontFamily": "\"Fira Code\"",
+					"name": "Fira Code",
+					"slug": "fira-code"
+				}
+			],
+			"fontSizes": [
+				{
+					"name": "Mały",
+					"size": "0.875rem",
+					"slug": "small"
+				},
+				{
+					"name": "Średni",
+					"size": "18px",
+					"slug": "medium"
+				},
+				{
+					"name": "Duży",
+					"size": "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)",
+					"slug": "large"
+				},
+				{
+					"name": "Sekcyjny",
+					"size": "clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)",
+					"slug": "x-large"
+				},
+				{
+					"name": "Tytuł",
+					"size": "clamp(2rem, 1.5rem + 2.5vw, 3.25rem)",
+					"slug": "xx-large"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--base)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			}
+		}
+	}
 }

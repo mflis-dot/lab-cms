@@ -105,3 +105,12 @@ Uzasadnienie wyboru:
 | Strona statyczna | `templates/page.html` | Wyświetla tytuł, miniaturę i treść strony |
 | Archiwum (kategoria, tag, autor, data) | `templates/archive.html` | Nagłówek archiwum, opis oraz pętla zapytań (`inherit: true`) |
 | Nieistniejący adres (404) | `templates/404.html` | Komunikat o błędzie 404 oraz blok wyszukiwarki |
+
+## 11. Blok `mf-child/info-firmy`
+
+### Dlaczego blok `mf-child/info-firmy` jest dynamiczny?
+
+Blok korzysta z `render.php` (zamiast statycznego zapisu HTML w bazie przez `save()`), ponieważ:
+- **Aktualne dane z bazy:** nazwa witryny (`get_bloginfo( 'name' )`) i ewentualny numer z opcji motywu (`get_theme_mod()`) odświeżają się na wszystkich stronach i w stopce od razu po zmianie ustawień, bez konieczności ręcznej reedycji każdego wpisu.
+- **Spójność i bezpieczeństwo:** logika formatowania linku `tel:` oraz escaping (`esc_html()`, `esc_html_e()`, `esc_url()`) są utrzymywane w jednym miejscu po stronie serwera.
+- **Brak kroku budowania:** podgląd w edytorze przez `ServerSideRender` i render na froncie używają tej samej funkcji PHP.

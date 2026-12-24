@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.2.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-21 08:29:50+0000\n"
+"PO-Revision-Date: 2026-12-23 09:22:42+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -5276,7 +5276,7 @@ msgstr "Wersje motywu"
 
 #: wp-admin/includes/class-wp-site-health.php:2858
 msgid "Plugin Versions"
-msgstr "Wersje wtyczek"
+msgstr "Wersje wtyczki"
 
 #. translators: %s: The name of the query parameter being tested.
 #: wp-admin/includes/class-wp-site-health.php:2285
@@ -9589,7 +9589,7 @@ msgstr "https://planet.wordpress.org/"
 
 #: wp-admin/includes/class-wp-plugin-install-list-table.php:812
 msgid "Untested with your version of WordPress"
-msgstr "Nie testowano z twoją wersją WordPressa"
+msgstr "Nie testowano z używaną w witrynie wersją WordPressa"
 
 #: wp-admin/includes/meta-boxes.php:1178
 msgid "All categories"

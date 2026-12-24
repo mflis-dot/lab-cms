@@ -1,0 +1,62 @@
+/*
+Theme Name: MF Child
+Template: twentytwentyone
+Description: Motyw potomny do MP2 (CMS lab, CDV)
+Author: Mikołaj Flis
+Version: 1.0.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: mf-child
+*/
+
+:root {
+	--mf-accent: #1e3a5f;
+	--mf-heading-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+	color: var(--mf-accent);
+}
+
+a:hover,
+a:focus {
+	color: #152943;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.entry-title {
+	font-family: var(--mf-heading-font);
+	letter-spacing: -0.015em;
+}
+
+.mf-o-nas {
+	border-top: 4px solid var(--mf-accent);
+	padding-top: 2rem;
+}
+
+.mf-o-nas .mf-lead {
+	font-size: 1.2rem;
+	color: #334155;
+	margin-top: 0.75rem;
+}
+
+.mf-o-nas-info {
+	margin-top: 2.5rem;
+	padding: 1.5rem 2rem;
+	background: #f1f5f9;
+	border-left: 4px solid var(--mf-accent);
+}
+
+.mf-note {
+	margin-top: 2rem;
+	padding: 1rem 1.25rem;
+	border-left: 4px solid var(--mf-accent);
+	background: #f8fafc;
+	font-weight: 500;
+}

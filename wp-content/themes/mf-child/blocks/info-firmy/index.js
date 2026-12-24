@@ -1,16 +1,15 @@
-( function ( blocks, element, blockEditor, components, i18n ) {
+( function ( blocks, element, blockEditor, serverSideRender, components, i18n ) {
 	const el = element.createElement;
 	const { useBlockProps, InspectorControls } = blockEditor;
 	const { PanelBody, ToggleControl } = components;
+	const ServerSideRender = serverSideRender;
 	const { __ } = i18n;
 
 	blocks.registerBlockType( 'mf-child/info-firmy', {
 		edit: function ( props ) {
 			const { attributes, setAttributes } = props;
 			const { pokazTelefon } = attributes;
-			const blockProps = useBlockProps( {
-				className: 'mf-info-firmy',
-			} );
+			const blockProps = useBlockProps();
 
 			return el(
 				element.Fragment,
@@ -36,23 +35,10 @@
 				el(
 					'div',
 					blockProps,
-					el(
-						'p',
-						{ className: 'mf-info-firmy__nazwa' },
-						el( 'strong', null, __( 'MojaFirma Serwis Komputerowy', 'mf-child' ) )
-					),
-					pokazTelefon
-						? el(
-								'p',
-								{ className: 'mf-info-firmy__tel' },
-								__( 'Tel.: ', 'mf-child' ),
-								el(
-									'a',
-									{ href: 'tel:+48500000000' },
-									'+48 500 000 000'
-								)
-						  )
-						: null
+					el( ServerSideRender, {
+						block: 'mf-child/info-firmy',
+						attributes: attributes,
+					} )
 				)
 			);
 		},
@@ -64,6 +50,7 @@
 	window.wp.blocks,
 	window.wp.element,
 	window.wp.blockEditor,
+	window.wp.serverSideRender,
 	window.wp.components,
 	window.wp.i18n
 );

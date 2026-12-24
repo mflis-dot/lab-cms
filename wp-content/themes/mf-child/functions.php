@@ -61,3 +61,5 @@ function mf_register_block_styles() {
 		)
 	);
 }
+
+add_action( 'init', fn() => register_block_type( get_stylesheet_directory() . '/blocks/info-firmy' ) );
